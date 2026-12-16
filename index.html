@@ -4,9 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#173f35">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Bilim Sari">
   <meta name="description" content="Bilim Sari — офлайн-подготовка к вступительным экзаменам.">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
   <link rel="stylesheet" href="./styles.css">
   <title>Bilim Sari</title>
 </head>
@@ -18,7 +22,7 @@
   <main id="app">
     <section class="hero">
       <div><span class="eyebrow">ЛИЧНЫЙ УЧЕБНЫЙ ПРОФИЛЬ</span><h1>Учись. Думай.<br><em>Достигай.</em></h1>
-      <p>Персональная подготовка к поступлению в Президентскую школу.</p></div>
+      <p>Офлайн-подготовка: математика, логика, критическое мышление и английский язык.</p></div>
       <div class="hero-orbit"><span>BS</span></div>
     </section>
     <section class="stats-grid" aria-label="Статистика">
@@ -26,14 +30,50 @@
       <article class="stat"><strong id="accuracy">—</strong><span>Точность</span></article>
       <article class="stat"><strong id="streak">0</strong><span>Дней занятий</span></article>
     </section>
+    <nav class="quick-nav" aria-label="Разделы приложения">
+      <a href="#diagnosticPanel">Диагностика</a><a href="#curriculumPanel">План на 24 недели</a><a href="#examCenter">Экзамены</a><a href="#parentPanel">Родителям</a>
+    </nav>
+    <section class="panel" id="diagnosticPanel">
+      <div class="workspace-head"><div><span class="eyebrow">СТАРТОВАЯ ОЦЕНКА</span><h2>Диагностика уровня</h2></div><span class="pill" id="diagnosticStatus">Не пройдена</span></div>
+      <p class="muted">20 вопросов по четырём направлениям. Результат определит стартовый уровень и темы, которым нужно уделить больше внимания. Это внутренняя диагностика Bilim Sari, не официальный вступительный тест.</p>
+      <div id="diagnosticResult" class="diagnostic-result"></div>
+      <button class="primary" id="startDiagnostic">Начать диагностику</button>
+      <div id="diagnosticQuiz" class="quiz hidden"></div>
+    </section>
+    <section class="panel" id="curriculumPanel">
+      <div class="workspace-head"><div><span class="eyebrow">ДОЛГОСРОЧНЫЙ ПЛАН</span><h2>Программа подготовки · 24 недели</h2></div><span class="pill">85% для освоения</span></div>
+      <p class="muted">Шесть дней обучения и воскресный еженедельный экзамен. Переход к следующему блоку зависит от результатов, а не только от календаря.</p>
+      <div class="daily-plan"><b>Ежедневная нагрузка: 70–90 минут</b><span>Математика — 22 мин · Логика — 15 мин · Критическое мышление — 15 мин · Английский — 20 мин · Повторение ошибок — 8 мин.</span></div>
+      <div id="curriculumList" class="curriculum-list"></div>
+      <div id="questionBankPlan" class="bank-plan"></div>
+    </section>
+    <section class="panel" id="examCenter">
+      <div class="workspace-head"><div><span class="eyebrow">ЭКЗАМЕНАЦИОННАЯ ПОДГОТОВКА</span><h2>Экзаменационный центр</h2></div></div>
+      <p class="muted">Еженедельный смешанный экзамен проводится по воскресеньям и постепенно растёт от 30 до 80 вопросов. Отдельно доступны симуляции формата двух этапов. Симуляции отражают согласованный ориентир 2026/2027 и должны быть сверены с официальными правилами нового набора.</p>
+      <div class="exam-cards">
+        <article class="exam-card"><b>Еженедельный экзамен</b><p id="weeklyExamInfo">30 вопросов · 60 минут</p><button class="primary" id="startWeeklyExam">Начать экзамен</button></article>
+        <article class="exam-card"><b>Этап 1 · Математика</b><p>30 вопросов · 90 минут · 10 лёгких, 10 средних, 10 сложных.</p><button class="secondary" id="startStageOne">Запустить симуляцию</button></article>
+        <article class="exam-card"><b>Этап 2 · Математика + English</b><p>40 математических задач за 90 минут и 40 заданий English за 40 минут.</p><button class="secondary" id="startStageTwo">Запустить симуляцию</button></article>
+      </div>
+      <div id="examWorkspace" class="quiz hidden"></div>
+      <div id="examHistory" class="history-list"></div>
+    </section>
+    <section class="panel" id="parentPanel">
+      <div class="workspace-head"><div><span class="eyebrow">РОДИТЕЛЬСКИЙ КАБИНЕТ</span><h2>Контроль прогресса</h2></div><button class="secondary" id="refreshParent">Обновить</button></div>
+      <div id="parentDashboard" class="parent-dashboard"></div>
+    </section>
     <section class="section-head"><div><span class="eyebrow">ПРОГРАММА</span><h2>Выбери направление</h2></div></section>
     <section id="subjects" class="subject-grid"></section>
+    <section class="section-head"><div><span class="eyebrow">ОБУЧЕНИЕ ПО ТЕМАМ</span><h2>Уроки с объяснениями</h2></div></section>
+    <section id="lessonList" class="lesson-grid" aria-live="polite"></section>
+    <section class="panel hidden" id="lessonPanel" aria-live="polite"></section>
     <section class="panel" id="workspace">
       <div class="workspace-head"><div><span class="eyebrow">ТРЕНИРОВКА</span><h2 id="workspaceTitle">Начни с диагностики</h2></div><span id="modePill" class="pill">Обучение</span></div>
       <p id="workspaceDescription" class="muted">Выбери предмет, затем начни обучение или проверь свой уровень.</p>
       <div class="actions">
         <button id="learnBtn" class="primary" disabled>Режим обучения</button>
         <button id="examBtn" class="secondary" disabled>Экзамен</button>
+        <button id="reviewMistakesBtn" class="secondary">Повторить ошибки</button>
       </div>
       <div id="quiz" class="quiz hidden"></div>
     </section>
@@ -46,8 +86,9 @@
       </div>
       <p class="tiny muted">Данные хранятся только на этом устройстве. Делай резервную копию перед сменой телефона или очисткой данных браузера.</p>
     </section>
-    <footer><span>Bilim Sari · Версия 1.0</span><span id="offlineStatus">Проверка подключения…</span></footer>
+    <footer><span>Bilim Sari · Версия 2.1</span><span id="offlineStatus">Проверка подключения…</span></footer>
   </main>
   <script src="./app.js" defer></script>
+  <script src="./advanced.js" defer></script>
 </body>
 </html>
