@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#173f35">
+  <meta name="description" content="Bilim Sari — офлайн-подготовка к вступительным экзаменам.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Bilim Sari</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">B</div><div><b>Bilim Sari</b><small>Подготовка к экзаменам</small></div></div>
+    <button id="installBtn" class="ghost hidden">Установить</button>
+  </header>
+  <main id="app">
+    <section class="hero">
+      <div><span class="eyebrow">ЛИЧНЫЙ УЧЕБНЫЙ ПРОФИЛЬ</span><h1>Учись. Думай.<br><em>Достигай.</em></h1>
+      <p>Персональная подготовка к поступлению в Президентскую школу.</p></div>
+      <div class="hero-orbit"><span>BS</span></div>
+    </section>
+    <section class="stats-grid" aria-label="Статистика">
+      <article class="stat"><strong id="totalAnswered">0</strong><span>Решено заданий</span></article>
+      <article class="stat"><strong id="accuracy">—</strong><span>Точность</span></article>
+      <article class="stat"><strong id="streak">0</strong><span>Дней занятий</span></article>
+    </section>
+    <section class="section-head"><div><span class="eyebrow">ПРОГРАММА</span><h2>Выбери направление</h2></div></section>
+    <section id="subjects" class="subject-grid"></section>
+    <section class="panel" id="workspace">
+      <div class="workspace-head"><div><span class="eyebrow">ТРЕНИРОВКА</span><h2 id="workspaceTitle">Начни с диагностики</h2></div><span id="modePill" class="pill">Обучение</span></div>
+      <p id="workspaceDescription" class="muted">Выбери предмет, затем начни обучение или проверь свой уровень.</p>
+      <div class="actions">
+        <button id="learnBtn" class="primary" disabled>Режим обучения</button>
+        <button id="examBtn" class="secondary" disabled>Экзамен</button>
+      </div>
+      <div id="quiz" class="quiz hidden"></div>
+    </section>
+    <section class="panel">
+      <div class="workspace-head"><div><span class="eyebrow">ТВОЙ ПРОГРЕСС</span><h2>Результаты по предметам</h2></div></div>
+      <div id="progressList" class="progress-list"></div>
+      <div class="backup-actions">
+        <button id="exportBtn" class="secondary">Скачать резервную копию</button>
+        <label class="file-button">Восстановить копию<input id="importFile" type="file" accept="application/json"></label>
+      </div>
+      <p class="tiny muted">Данные хранятся только на этом устройстве. Делай резервную копию перед сменой телефона или очисткой данных браузера.</p>
+    </section>
+    <footer><span>Bilim Sari · Версия 1.0</span><span id="offlineStatus">Проверка подключения…</span></footer>
+  </main>
+  <script src="./app.js" defer></script>
+</body>
+</html>
